@@ -1,4 +1,4 @@
-﻿
+
 === STAGE 1 ===
 Rows, Columns: (814, 20)
 scheme_name          str
@@ -66,7 +66,7 @@ dtype: float64
 1-yr return outliers: 78
                                      scheme_name category  returns_1yr
                   Bank of India Credit Risk Fund     Debt        130.8
- Bank of India Short Term Income û Direct Growth     Debt         28.3
+ Bank of India Short Term Income – Direct Growth     Debt         28.3
                    ICICI Pru Infrastructure Fund   Equity         24.3
 Kotak Infrastructure & Ecoc. Reform-SP-DirGrowth   Equity         23.2
           Bank of India Conservative Hybrid Fund   Hybrid         22.3
@@ -108,19 +108,19 @@ Sensitivity: risk-heavy weighting keeps 2/30 of the same funds
 === STAGE 5 ===
  rank                                         scheme_name category      risk_label  expense_ratio  returns_3yr     score
     1                                Quant Small Cap Fund   Equity       Very High           0.64         71.4 72.926202
-    2 Sundaram Emerging Small Cap Series III û Dir Growth   Equity Low to Moderate           0.75         43.7 71.457764
+    2 Sundaram Emerging Small Cap Series III – Dir Growth   Equity Low to Moderate           0.75         43.7 71.457764
     3                           Quant Infrastructure Fund   Equity       Very High           0.64         61.5 67.157419
     4                                 Tata Small Cap Fund   Equity       Very High           0.26         44.1 64.345916
-    5  Sundaram Emerging Small Cap Series IV û Dir Growth   Equity Moderately High           0.75         41.4 63.483176
+    5  Sundaram Emerging Small Cap Series IV – Dir Growth   Equity Moderately High           0.75         41.4 63.483176
     6                       Quant Tax Plan- Direct Growth   Equity       Very High           0.57         54.9 62.735723
-    7            ICICI Pru BHARAT 22 FOF  û Direct Growth    Other       Very High           0.08         35.0 62.092825
+    7            ICICI Pru BHARAT 22 FOF  – Direct Growth    Other       Very High           0.08         35.0 62.092825
     8                  ICICI Pru India Opportunities Fund   Equity       Very High           0.73         44.7 59.821728
     9                                Quant Flexi Cap Fund   Equity       Very High           0.58         47.7 59.792183
-   10                    AXIS FTP û Series 104 û 1112Days     Debt Low to Moderate           0.13         14.5 58.600825
+   10                    AXIS FTP – Series 104 – 1112Days     Debt Low to Moderate           0.13         14.5 58.600825
    11                                  Quant Mid Cap Fund   Equity       Very High           0.63         45.1 58.340867
    12                         Nippon India Small Cap Fund   Equity       Very High           0.86         47.6 58.010137
-   13   Sundaram Emerging Small Cap Series V û Dir Growth   Equity       Very High           0.79         42.3 57.910808
-   14  Sundaram Emerging Small Cap Series VI û Dir Growth   Equity       Very High           0.77         41.9 57.876495
+   13   Sundaram Emerging Small Cap Series V – Dir Growth   Equity       Very High           0.79         42.3 57.910808
+   14  Sundaram Emerging Small Cap Series VI – Dir Growth   Equity       Very High           0.77         41.9 57.876495
    15                              Quant Multi Asset Fund   Hybrid       Very High           0.56         42.6 57.828735
    16                PGIM India Midcap Opportunities Fund   Equity       Very High           0.46         42.9 57.699850
    17                            Edelweiss Small Cap Fund   Equity       Very High           0.60         42.5 57.523886
@@ -185,7 +185,7 @@ Equity               1.06
    Lowest sub-category: Fixed Maturity Plans 0.06
 
 4) Best 1-yr return: Bank of India Credit Risk Fund 130.8 %
-   (Outlier - next best: Bank of India Short Term Income û Direct Growth 28.3 %)
+   (Outlier - next best: Bank of India Short Term Income – Direct Growth 28.3 %)
 
 5) Avg min SIP (SIP funds only): 554  | median 500
    Median min lump-sum: 5000 | mean 3056
@@ -199,4 +199,4 @@ Hybrid               14.82            4.13         0.77    113
 Other                20.79            5.51         0.46     79
 Solution Oriented    17.64            5.26         1.01     27
 
-Done. Files: cleaned_funds.csv, top30_funds.xlsx, charts/
+Done. Files: data/cleaned_funds.csv, output/top30_funds.xlsx, charts/
