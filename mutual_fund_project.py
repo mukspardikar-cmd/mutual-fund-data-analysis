@@ -3,10 +3,10 @@ Mutual Fund Overview & Insights  -  end-to-end analysis script
 Run:  python mutual_fund_project.py
 Keep 'comprehensive_mutual_funds_data.csv' in the SAME folder as this file.
 
-Outputs created in the same folder:
-  cleaned_funds.csv      -> load this into Power BI
-  top30_funds.xlsx       -> Stage 5 deliverable
-  charts/*.png           -> Stage 2 plots
+Outputs (written next to this script):
+  data/cleaned_funds.csv   -> load this into Power BI
+  output/top30_funds.xlsx  -> Stage 5 deliverable
+  charts/*.png             -> Stage 2 plots
   (all key numbers for the write-up are printed in the terminal)
 """
 import os
@@ -17,7 +17,10 @@ matplotlib.use("Agg")              # saves charts to files (no pop-up windows)
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import MinMaxScaler
 
-os.makedirs("charts", exist_ok=True)
+# Work from the script's own folder so it runs from any directory
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+for folder in ("charts", "data", "output"):
+    os.makedirs(folder, exist_ok=True)
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", 50)
 
@@ -176,7 +179,7 @@ cols = ["rank", "scheme_name", "amc_name", "category", "sub_category",
 top_out = top30[cols].copy()
 top_out["score"] = top_out["score"].round(2)
 
-with pd.ExcelWriter("top30_funds.xlsx", engine="openpyxl") as xw:
+with pd.ExcelWriter("output/top30_funds.xlsx", engine="openpyxl") as xw:
     top_out.to_excel(xw, sheet_name="Top 30", index=False)
     ws = xw.sheets["Top 30"]
     from openpyxl.styles import Font, PatternFill, Alignment
@@ -203,7 +206,7 @@ keep = ["scheme_name", "fund_type", "category", "sub_category", "amc_name",
         "fund_manager", "risk_level", "risk_label", "rating", "fund_age_yr",
         "expense_ratio", "fund_size_cr", "min_sip", "min_lumpsum",
         "returns_1yr", "returns_3yr", "score", "rank"]
-df[keep].to_csv("cleaned_funds.csv", index=False)
+df[keep].to_csv("data/cleaned_funds.csv", index=False)
 
 # ----------------------------------------------------------------------
 # STAGE 7 : NUMBERS FOR THE WRITE-UP
@@ -235,4 +238,4 @@ print(df.groupby("fund_type").agg(avg_3yr=("returns_3yr", "mean"),
                                   avg_risk_level=("risk_level", "mean"),
                                   avg_expense=("expense_ratio", "mean"),
                                   funds=("scheme_name", "count")).round(2).to_string())
-print("\nDone. Files: cleaned_funds.csv, top30_funds.xlsx, charts/")
+print("\nDone. Files: data/cleaned_funds.csv, output/top30_funds.xlsx, charts/")
