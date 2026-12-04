@@ -19,7 +19,7 @@ Cleaning, exploring and scoring **814 Indian mutual funds** to build a ranked **
 - `returns_5yr` was 20.5% missing, so scoring uses 3-year returns; 21 funds with no 3-year return were dropped.
 - **Suspicious placeholder value:** a 3-year return of exactly 32.4% appeared for 10 unrelated funds, and some funds younger than 3 years had 3-year returns. These 11 rows were excluded.
 - One extreme outlier (Bank of India Credit Risk Fund, +130.8% in 1 year) was clipped to the 1st–99th percentile before scaling so it would not distort the scores.
-- 505 of 793 funds have `fund_age_yr = 10`, which suggests the source caps fund age at 10 years.
+- 505 of the 782 scored funds have `fund_age_yr = 10` while only 6 are older, which suggests most ages of 10+ are recorded as 10 in the source.
 
 ## Method
 1. **Clean** – fix data types, handle missing values, flag and remove suspect rows
@@ -66,7 +66,7 @@ mutual-fund-data-analysis/
 pip install -r requirements.txt
 python mutual_fund_project.py
 ```
-The script reads `comprehensive_mutual_funds_data.csv` from the project folder and writes `cleaned_funds.csv`, `top30_funds.xlsx` and the `charts/` folder. All key numbers are printed to the terminal (see `output.txt`).
+The script reads `comprehensive_mutual_funds_data.csv` from the project folder and writes `data/cleaned_funds.csv`, `output/top30_funds.xlsx` and the `charts/` folder. It can be run from any directory. All key numbers are printed to the terminal (see `output.txt`).
 
 To explore the dashboard, open the `.pbix` file in Microsoft Power BI Desktop.
 
